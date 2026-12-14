@@ -1,0 +1,24 @@
+{
+ "name": "Voice of Vetri – M. R. Vijayabaskar, Karur",
+ "short_name": "Voice of Vetri",
+ "description": "Raise public and personal requests in Karur and get updates until they are resolved.",
+ "start_url": "../../M.%20R.%20Vijayabaskar%20%E2%80%93%20Karur%20Citizen%20Portal.html#home",
+ "scope": "../../",
+ "display": "standalone",
+ "background_color": "#12060a",
+ "theme_color": "#a4122b",
+ "lang": "ta",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+/* Kinathukadavu portal – v14 upgrade styles */
+
+/* visible keyboard focus everywhere */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 3px solid #f2b705 !important; outline-offset: 2px; border-radius: 6px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* compact navigation + TVK logo */
+.tvk-logo { width: 34px; height: 34px; border-radius: 8px; object-fit: contain; background: #fff; flex: none; box-shadow: 0 0 0 2px rgba(242,183,5,.85); }
+#goHome.has-logo .flag { display: none; }
+header .wrap { min-height: 56px; }
+.mainnav { padding-bottom: 8px !important; }
+.mainnav a { padding: 6px 12px; }
+#navToggle, #navShade { display: none; }
+/* phone / compact bar: links move into the ☰ menu (set by JS when the row does not fit) */
+body.bar-compact #navToggle { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 10px; border: 1px solid rgba(255,255,255,.5);
+    background: rgba(255,255,255,.14); color: #fff; font-size: 21px; line-height: 1; cursor: pointer; }
+body.bar-compact .mainnav { position: absolute; left: 0; right: 0; top: 100%; display: none; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 4px;
+    margin: 0; max-width: none; padding: 10px 16px 16px !important; max-height: calc(100vh - 140px); overflow-y: auto; overflow-x: hidden;
+    background: linear-gradient(180deg, #8f1226, #6f0d20); box-shadow: 0 18px 30px -10px rgba(0,0,0,.55); border-top: 1px solid rgba(255,255,255,.18); }
+body.bar-compact.nav-open .mainnav:not([hidden]) { display: flex; }
+body.bar-compact .mainnav a { flex: none; width: 100%; text-align: left; font-size: 16px; padding: 12px 14px; border-radius: 10px; }
+body.bar-compact.nav-open #navShade { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(18,6,10,.45); }
+body.bar-compact header:has(.mainnav[hidden]) #navToggle { display: none; }
+body.bar-compact .tvk-logo { width: 30px; height: 30px; }
+
+/* back control */
+.backrow { padding-top: 12px; padding-bottom: 0; }
+.backbtn { display: inline-flex; align-items: center; gap: 6px; font: 600 14px/1 inherit; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent); background: color-mix(in srgb, var(--bg, #fff) 85%, #a4122b 6%); color: inherit; }
+.backbtn:hover { background: color-mix(in srgb, var(--bg, #fff) 70%, #a4122b 12%); }
+#loginBack, #appBack { margin-bottom: 14px; }
+
+/* chat: typing / place suggestions */
+.cb-suggest { list-style: none; margin: 0; padding: 4px; max-height: 220px; overflow-y: auto; background: var(--card, #fff); border-top: 1px solid var(--line, #e7dcd8);
+  box-shadow: 0 -6px 18px -10px rgba(0,0,0,.35); }
+.cb-suggest li { padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; line-height: 1.35; }
+.cb-suggest li small { color: var(--muted, #6c5d61); }
+.cb-suggest li[aria-selected="true"], .cb-suggest li:hover { background: #fbe9b0; color: #2a0a10; }
+.cb-help { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 12px 0; }
+.cb-help button, .cb-help a { font-size: 12.5px; padding: 6px 10px; border-radius: 999px; border: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
+  background: transparent; color: inherit; cursor: pointer; text-decoration: none; }
+.cb-form { display: grid; gap: 8px; margin-top: 8px; }
+.cb-form label { display: grid; gap: 3px; font-size: 13px; }
+.cb-form input, .cb-form select, .cb-form textarea { font: inherit; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--line, #ddd); background: var(--bg, #fff); color: inherit; }
+.cb-form .ck, .consent-row { display: flex !important; gap: 8px; align-items: flex-start; font-size: 13px; }
+.cb-msg { margin: 0; font-size: 13px; }
+.good { color: #1f7a4d; font-weight: 600; }
+.consent-row { margin: 10px 0; }
+
+/* editorial notice on curated sections */
+.editorial-note { margin-top: 14px; margin-bottom: 0; font-size: 13.5px; color: var(--muted, #6c5d61); border-left: 4px solid #f2b705; padding: 8px 12px !important;
+  background: color-mix(in srgb, #f2b705 9%, transparent); border-radius: 6px; }
+
+/* admin extra tabs */
+.xpanel { margin-top: 16px; }
+.xh { font-family: var(--display, inherit); margin: 22px 0 8px; font-size: 18px; }
+.xh small { font-weight: 500; color: var(--muted, #6c5d61); }
+.clist, .rlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.crow { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 8px; border: 1px solid var(--line, #e7dcd8); border-radius: 12px; background: var(--card, #fff); }
+.crow img { width: 64px; height: 44px; object-fit: cover; border-radius: 8px; background: #eee; }
+.crow b { display: block; font-size: 14px; line-height: 1.35; }
+.crow small { color: var(--muted, #6c5d61); }
+.trash .crow { opacity: .75; }
+.icon-del { display: inline-flex; gap: 6px; align-items: center; border: 1px solid #b3261e; color: #b3261e; background: transparent; border-radius: 999px; padding: 6px 12px; cursor: pointer; font: 600 13px inherit; }
+.icon-del:hover { background: #b3261e; color: #fff; }
+@media (max-width: 560px) { .crow { grid-template-columns: 48px 1fr; } .crow img { width: 48px; height: 36px; } .crow .icon-del, .crow [data-restore] { grid-column: 1 / -1; justify-self: start; } }
+.cvb-dlg { border: 0; padding: 0; background: transparent; max-width: min(92vw, 460px); }
+.cvb-dlg::backdrop { background: rgba(18,6,10,.6); }
+.cvb-dlg .card { display: grid; gap: 10px; }
+.cvb-dlg label { display: grid; gap: 4px; }
+.cvb-dlg input { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line, #ddd); }
+.btn.danger { background: #b3261e; color: #fff; border-color: #b3261e; }
+.rcard { padding: 12px 14px; border: 1px solid var(--line, #e7dcd8); border-radius: 12px; background: var(--card, #fff); display: grid; gap: 6px; }
+.rcard a b { font-size: 15px; }
+.rcard small { color: var(--muted, #6c5d61); }
+.rsum { margin: 0; font-size: 13.5px; color: var(--muted, #6c5d61); }
+.rtop { display: flex; gap: 6px; flex-wrap: wrap; }
+.rtop .chip { font-size: 11.5px; padding: 3px 8px; border-radius: 999px; background: #f6e6ea; color: #7a0c20; }
+.rtop .chip.warn { background: #fdf0dc; color: #a15c00; }
+.rlabels { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+.rlabels select, .rlabels input { font: inherit; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line, #ddd); }
+.note-card p { margin: 0 0 6px; }
+#adminApp.editor-mode .kpis, #adminApp.editor-mode .cols, #adminApp.editor-mode #pList, #adminApp.editor-mode #pMap, #adminApp.editor-mode #pTech,
+#adminApp.editor-mode #pAppt, #adminApp.editor-mode #pConnect, #adminApp.editor-mode .tabs > button:not(.xtab) { display: none !important; }
+#cvbToast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 90; background: #2a0a10; color: #fff; padding: 10px 16px; border-radius: 10px;
+  font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.4); max-width: 90vw; }
+.noimg{display:grid;place-items:center;width:64px;height:44px;border-radius:8px;background:#f6e6ea;font-size:20px}@media (max-width:560px){.noimg{width:48px;height:36px}}
+.tvk-logo.official{background:transparent;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.demo-flag{margin:8px 0;padding:8px 12px;border-radius:8px;background:#fdf0dc;color:#7a4600;font-size:13px;border-left:4px solid #a15c00}
+
+/* ---- v15: single-row bar (reference design): logo + name | links | New grievance · EN/தமிழ் · account ---- */
+body.bar-v2 #topbar { display: none !important; }
+body.bar-v2 header { background: linear-gradient(180deg, #3a0b14, #2c070e) !important; border-bottom: 0 !important;
+  box-shadow: 0 1px 0 rgba(242,183,5,.22), 0 10px 24px -14px rgba(0,0,0,.7) !important; }
+body.bar-v2 header .hrow { display: flex; align-items: center; gap: 18px; min-height: 70px; flex-wrap: nowrap !important; max-width: 1360px; padding-top: 0 !important; padding-bottom: 0 !important; }
+body.bar-v2 #goHome { gap: 12px; flex: none; }
+body.bar-v2 #goHome > .t { display: none; }
+body.bar-v2 .tvk-logo { width: 46px; height: 46px; }
+.brand-text { display: grid; line-height: 1.15; text-align: left; }
+.brand-name { font: 800 19px/1.15 var(--display, inherit); color: #fff; white-space: nowrap; }
+.brand-sub { font-weight: 700; font-size: 11px; letter-spacing: .14em; color: #f2b705; margin-top: 3px; white-space: nowrap; }
+body.bar-v2 header .tools { display: flex; align-items: center; gap: 10px; margin-left: 0; flex: none; }
+body.bar-v2 #installBtn { display: none !important; }
+.new-grv { display: inline-flex; align-items: center; gap: 6px; background: #f2b705; color: #2a0a10 !important; font-weight: 700; font-size: 15px; line-height: 1;
+  padding: 12px 18px; border-radius: 10px; text-decoration: none; white-space: nowrap; box-shadow: 0 6px 16px -8px rgba(242,183,5,.8); }
+.new-grv:hover { background: #ffc928; }
+body.bar-v2 #lang { font-size: 0 !important; padding: 3px !important; border-radius: 999px !important; background: rgba(255,255,255,.08) !important;
+  border: 1px solid rgba(255,255,255,.2) !important; display: inline-flex; gap: 2px; min-width: 0; box-shadow: none !important; }
+body.bar-v2 #lang::before, body.bar-v2 #lang::after { font-size: 12.5px; font-weight: 700; line-height: 1; padding: 7px 11px; border-radius: 999px; color: rgba(255,255,255,.85); }
+body.bar-v2 #lang::before { content: "EN"; }
+body.bar-v2 #lang::after { content: "தமிழ்"; }
+:root:not([lang="ta"]) body.bar-v2 #lang::before, :root[lang="ta"] body.bar-v2 #lang::after { background: #f2b705; color: #2a0a10; }
+body.bar-v2 #goAdmin { width: 44px; height: 44px; padding: 0 !important; border-radius: 50% !important; font-size: 0 !important; color: transparent !important; box-shadow: none !important;
+  border: 1px solid rgba(255,255,255,.4) !important; background: rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center / 22px no-repeat !important; }
+body.bar-v2 #theme { width: 36px; height: 36px; padding: 0 !important; border-radius: 50% !important; }
+body.bar-v2 #adminOut { padding: 8px 14px !important; border-radius: 999px !important; }
+
+@media all {
+  body.bar-v2:not(.bar-compact) header .mainnav { position: static; flex: 1; display: flex !important; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 0;
+    padding: 0 !important; margin: 0; max-width: none; overflow: visible; background: none; border: 0; box-shadow: none; }
+  body.bar-v2:not(.bar-compact) header .mainnav a, body.bar-v2:not(.bar-compact) .more-btn { background: none !important; border: 0 !important; box-shadow: none !important; color: rgba(255,255,255,.88) !important;
+    font-size: 15px; font-weight: 500; line-height: 1; padding: 10px 11px !important; border-radius: 8px; white-space: nowrap; }
+  body.bar-v2:not(.bar-compact) header .mainnav a:hover, body.bar-v2:not(.bar-compact) .more-btn:hover { color: #f2b705 !important; }
+  body.bar-v2:not(.bar-compact) header .mainnav a.active, body.bar-v2:not(.bar-compact) .more-btn.active { color: #f2b705 !important; font-weight: 600; }
+  body:not(.bar-compact) .nav-more { position: relative; }
+  .more-btn { cursor: pointer; font-family: inherit; }
+  body:not(.bar-compact) .more-menu { display: none; position: absolute; right: 0; top: calc(100% + 10px); min-width: 230px; flex-direction: column; background: #2c070e;
+    border: 1px solid rgba(242,183,5,.35); border-radius: 12px; padding: 6px; box-shadow: 0 18px 40px -10px rgba(0,0,0,.6); z-index: 60; }
+  body:not(.bar-compact) .nav-more.open .more-menu { display: flex; }
+  body.bar-v2:not(.bar-compact) .more-menu a { display: block; padding: 11px 12px !important; }
+}
+@media (max-width: 1240px) { .new-grv .lbl { display: none; } .new-grv { padding: 12px 14px; } .brand-name { font-size: 17px; } }
+@media (max-width: 1060px) { .brand-sub { display: none; } body.bar-v2 header .mainnav a, body.bar-v2 .more-btn { padding: 10px 8px !important; font-size: 14px; } }
+/* compact bar (phones, or when the links do not fit) */
+body.bar-compact header .hrow { min-height: 60px; gap: 10px; }
+body.bar-compact .tvk-logo { width: 38px; height: 38px; }
+body.bar-compact .brand-name { font-size: 15px; } body.bar-compact .brand-sub { font-size: 9.5px; }
+body.bar-compact .new-grv .lbl { display: none; } body.bar-compact .new-grv { padding: 10px 12px; }
+body.bar-compact #theme { display: none; }
+body.bar-compact .more-btn { display: none; }
+body.bar-compact .nav-more, body.bar-compact .more-menu { display: contents; }
+body.bar-compact header .tools { gap: 6px; margin-left: auto; }
+@media (max-width: 520px) {
+  body.bar-compact .new-grv { display: none; }
+  body.bar-compact #lang::before { padding: 7px 8px; } body.bar-compact #lang::after { content: "த"; padding: 7px 9px; }
+  body.bar-compact #goAdmin { width: 38px; height: 38px; }
+  body.bar-compact .brand-sub { display: none; }
+}
+@media (max-width: 420px) { .brand-sub { display: none; } body.bar-v2 #goAdmin { width: 38px; height: 38px; } }
+
+/* Two-row bar: used when the links do not fit beside the logo (Tamil labels on laptop screens).
+   Row 1: logo + name | New grievance · account · language · theme.  Row 2: all main links, centred. */
+body.bar-tworow header .hrow { flex-wrap: wrap !important; row-gap: 0; min-height: 0; padding-top: 8px !important; }
+body.bar-tworow header .tools { order: 2; margin-left: auto; }
+body.bar-tworow header .mainnav { order: 3; flex: 1 0 100% !important; justify-content: center !important; flex-wrap: wrap !important;
+  border-top: 1px solid rgba(242,183,5,.18) !important; margin-top: 8px !important; padding: 4px 0 !important; }
+body.bar-tworow header .mainnav a, body.bar-tworow .more-btn { font-size: 15px !important; padding: 10px 12px !important; }
+body.bar-tworow .new-grv .lbl { display: inline !important; }
+body.bar-tworow .new-grv { padding: 12px 18px !important; }
+body.bar-tworow .brand-sub { display: block !important; }
+:root[lang="ta"] .new-grv { font-size: 14px; }
+body.bar-tworow .more-btn { display: none !important; }
+body.bar-tworow .nav-more, body.bar-tworow .more-menu { display: contents !important; }
+body.bar-tworow header .mainnav a { padding: 9px 10px !important; font-size: 14.5px !important; }

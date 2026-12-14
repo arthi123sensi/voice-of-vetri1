@@ -1,0 +1,45 @@
+/* மதுவிலக்கு – Prohibition & Excise page */
+.pr-body { display: grid; gap: 18px; padding-top: 24px; }
+.pr-h { margin: 10px 0 0; font-family: var(--display, inherit); font-size: clamp(22px, 3vw, 28px); }
+.pr-help { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.pr-card { border: 1px solid var(--line, #eadbd7); border-top: 5px solid #a4122b; border-radius: 16px; padding: 18px; background: var(--card, #fff); display: grid; gap: 8px; align-content: start; }
+.pr-card h3 { margin: 0; font-size: 18px; } .pr-card p { margin: 0; color: var(--muted, #5f5054); }
+.pr-card .btn { justify-self: start; margin-top: 6px; }
+.pr-ic { font-size: 30px; line-height: 1; }
+.pr-lines { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.pr-lines a { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: #2a0a10; color: #fff; text-decoration: none; }
+.pr-lines b { font: 800 22px/1 ui-monospace, Consolas, monospace; color: #f2b705; }
+.pr-lines span { font-size: 13.5px; line-height: 1.35; }
+.pr-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.pr-act { display: flex; gap: 14px; padding: 16px; border-radius: 14px; border: 1px solid var(--line, #eadbd7); background: var(--card, #fff); }
+.pr-act h3 { margin: 0 0 4px; font-size: 17px; } .pr-act p { margin: 0 0 6px; color: var(--muted, #5f5054); font-size: 14.5px; }
+.pr-act a { font-size: 13px; font-weight: 600; }
+.pr-pledge { display: grid; grid-template-columns: minmax(200px, 320px) 1fr; gap: 22px; align-items: center; margin-top: 10px; padding: 20px; border-radius: 18px;
+  background: linear-gradient(135deg, #3a0b14, #6b0f22); color: #fff; }
+.pr-pledge img { width: 100%; border-radius: 14px; display: block; }
+.pr-pledge h2 { margin: 0 0 8px; color: #fff; font-family: var(--display, inherit); }
+.pr-oath { font-size: 18px; line-height: 1.5; font-style: italic; color: #fde9a6; margin: 0 0 14px; }
+.pr-done { font-weight: 700; color: #b9f3cf; }
+.pr-pledge .note { color: rgba(255,255,255,.7); }
+@media (max-width: 640px) { .pr-pledge { grid-template-columns: 1fr; } }
+/* election result card (About page) */
+.elec { margin-top: 26px; padding: 20px; border-radius: 18px; border: 1px solid var(--line, #eadbd7); background: var(--card, #fff); }
+.elec h2 { margin: 0 0 14px; font-family: var(--display, inherit); font-size: clamp(20px, 2.6vw, 26px); }
+.elec-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.elec-kpi div { padding: 12px 14px; border-radius: 12px; background: #fbf3f0; display: grid; gap: 2px; }
+.elec-kpi b { font-size: 26px; color: #8a1530; font-variant-numeric: tabular-nums; }
+.elec-kpi span { font-size: 13px; color: var(--muted, #5f5054); }
+.elec-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.elec-bars li { display: grid; grid-template-columns: minmax(150px, 220px) 1fr 80px; gap: 12px; align-items: center; }
+.elec-n { font-weight: 600; font-size: 14.5px; } .elec-n small { color: var(--muted, #6c5d61); font-weight: 500; }
+.elec-n em { font-style: normal; color: #1f7a4d; font-size: 12.5px; }
+.elec-track { height: 12px; border-radius: 6px; background: #f1e7e4; overflow: hidden; }
+.elec-fill { display: block; height: 100%; border-radius: 0 4px 4px 0; background: #9a8c90; }
+.elec-bars li.win .elec-fill { background: linear-gradient(90deg, #a4122b, #f2b705); }
+.elec-v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+@media (max-width: 560px) { .elec-bars li { grid-template-columns: 1fr 70px; } .elec-track { grid-column: 1 / -1; grid-row: 2; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .elec-kpi div { background: rgba(255,255,255,.06); } :root:not([data-theme="light"]) .elec-kpi b { color: #f2b705; } }
+:root[data-theme="dark"] .elec-kpi div { background: rgba(255,255,255,.06); } :root[data-theme="dark"] .elec-kpi b { color: #f2b705; }
+/* intro screen: the square photo must not cover the names at laptop widths */
+@media (min-width: 821px) { .intro .ifg { max-width: 44vw; height: auto; max-height: min(84vh, 820px); } }
+.intro .iname { z-index: 3; text-shadow: 0 2px 14px rgba(0,0,0,.85); }
